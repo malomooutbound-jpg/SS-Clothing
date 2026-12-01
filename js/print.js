@@ -114,7 +114,6 @@
       (S.catatanNota ? '<div class="p-note">' + e(S.catatanNota).replace(/\n/g, '<br>') + '</div>' : '') +
       '</div>' +
       '<div class="p-signs">' +
-      '<div class="p-sign"><div>Penerima,</div><div class="p-line"></div><div>' + e(o.pelanggan) + '</div></div>' +
       '<div class="p-sign"><div>Hormat kami,</div>' + sig + '<div>' + e(S.penandatangan || S.namaUsaha) + '</div></div>' +
       '</div></div>';
   }

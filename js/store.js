@@ -20,6 +20,9 @@
     kategoriBerukuran: 'Jersey,Kaos,Baju,Kemeja,Jaket',
     kategoriPengeluaran: 'Produksi,Bahan Kain,Sablon/Printing,Jahit,Bordir,Ongkir,Packing,Gaji,Listrik/Internet,Operasional,Lainnya',
     metodeBayar: 'Tunai,Transfer,QRIS',
+    instagram: '@kaos_sablon_tarakan',
+    instagramLink: 'https://www.instagram.com/kaos_sablon_tarakan?knvt=MTJtMjVzZW92Yzdlbw==',
+    waTerimaKasih: 'Terima kasih sudah order di {usaha}, Kak ✨\n\nJangan lupa tag IG {usaha} *{ig}* atau mengunjungi link Instagram {iglink} untuk testimoni ya kak 🙏🏻',
     catatanNota: 'Terima kasih sudah order di SS Clothing. Pesanan diproses setelah DP diterima.',
     penandatangan: '',
     kertas: 'A4'

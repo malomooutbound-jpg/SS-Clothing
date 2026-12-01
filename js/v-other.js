@@ -126,7 +126,7 @@
       '<div class="f logo-f"><span>Logo</span><div class="logo-box">' + (logo ? '<img id="logoImg" src="' + e(logo) + '">' : '<span id="logoImg" class="muted">Belum ada</span>') + '</div>' +
       '<div class="row-btn"><label class="btn sm">Pilih gambar<input type="file" accept="image/*" id="logoFile" hidden></label><button type="button" class="btn sm ghost" data-act="noLogo">Hapus</button></div></div>' +
       f('namaUsaha', 'Nama usaha', '', 'span2') + f('tagline', 'Tagline / bidang usaha', '', 'span2') +
-      f('hp', 'No. HP / WA', 'inputmode="tel"') + f('email', 'Email') + f('alamat', 'Alamat', '', 'span2') +
+      f('hp', 'No. HP / WA', 'inputmode="tel"') + f('email', 'Email') + f('instagram', 'Instagram', 'placeholder="@akun_ig"') + f('instagramLink', 'Link Instagram', 'placeholder="https://www.instagram.com/…"', 'span2') + f('alamat', 'Alamat', '', 'span2') +
       ta('rekening', 'Rekening pembayaran', 3, 'span2', 'Tampil di invoice & nota DP. Boleh lebih dari satu baris.') +
       ta('catatanNota', 'Catatan kaki nota', 3, 'span2') +
       f('penandatangan', 'Nama penandatangan') + f('prefixNota', 'Awalan nomor nota', 'placeholder="INV"') +
@@ -136,6 +136,12 @@
       '<section class="card"><h2>Tanda tangan &amp; stempel (untuk nota)</h2>' +
       '<p class="hint top">Muncul di bagian "Hormat kami" pada invoice dan nota. Disimpan di Spreadsheet Anda — <b>tidak</b> ikut ke GitHub. Latar putih otomatis dibuat transparan.</p>' +
       '<div class="sigs">' + slot('ttd', 'Tanda tangan', 'Foto/scan tanda tangan di kertas putih.') + slot('stempel', 'Stempel', 'Stempel bulat/kotak, latar putih atau transparan.') + '</div></section>' +
+
+      '<section class="card"><h2>Ucapan terima kasih (WhatsApp)</h2>' +
+      '<p class="hint top">Dipakai di tombol <b>Kirim WhatsApp → Terima kasih + testimoni</b>. Kata dalam kurung kurawal otomatis diganti: ' +
+      '<code>{pesanan}</code> nama pesanan, <code>{pcs}</code> jumlah baju, <code>{usaha}</code> nama usaha, <code>{ig}</code> akun Instagram, <code>{iglink}</code> link Instagram, <code>{total}</code> total harga.</p>' +
+      '<label class="f"><textarea data-s="waTerimaKasih" rows="8">' + e(S.waTerimaKasih) + '</textarea></label>' +
+      '<div class="row-btn mt"><button type="button" class="btn sm ghost" data-act="resetTy">Kembalikan ke teks bawaan</button></div></section>' +
 
       '<details class="card more"><summary>Pengaturan lanjutan <small class="muted">— DP default, daftar ukuran, harga tambahan ukuran, kategori</small></summary><div class="fgrid">' +
       f('dpPersen', 'DP default (%)', 'type="number" min="0" max="100"') +
@@ -279,6 +285,7 @@
           b.disabled = false; b.textContent = 'Simpan & hubungkan';
         }
       }
+      else if (act === 'resetTy') { const ta = U.$('[data-s="waTerimaKasih"]', el); ta.value = Store.DEFAULT_SETTINGS.waTerimaKasih; App.dirty = true; U.toast('Teks bawaan dikembalikan — klik Simpan pengaturan', 'info'); }
       else if (act === 'copyUrl') {
         const t = Store.conf.url;
         const done = () => U.toast('URL disalin. Kirim ke WhatsApp Anda sendiri, lalu tempel di HP.', 'ok');

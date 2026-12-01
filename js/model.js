@@ -150,10 +150,10 @@
     return 'https://wa.me/' + n + '?text=' + encodeURIComponent(text);
   };
 
-  M.WA_KINDS = [['daftar', 'Daftar nama'], ['rincian', 'Rincian & DP'], ['dp', 'DP diterima'], ['selesai', 'Selesai / pelunasan'], ['lunas', 'Lunas']];
+  M.WA_KINDS = [['daftar', 'Daftar nama'], ['rincian', 'Rincian & DP'], ['dp', 'DP diterima'], ['selesai', 'Selesai / pelunasan'], ['lunas', 'Lunas'], ['terima', 'Terima kasih + testimoni']];
   M.waDefault = function (o) {
     const c = M.calc(o);
-    if (c.sisa <= 0 && c.total > 0) return 'lunas';
+    if (c.sisa <= 0 && c.total > 0) return (o.status === 'Selesai' || o.status === 'Diambil') ? 'terima' : 'lunas';
     if (o.status === 'Selesai' || o.status === 'Diambil') return 'selesai';
     if (c.paid > 0) return 'dp';
     return c.items.some(i => i.nama || i.nomor) ? 'daftar' : 'rincian';
@@ -168,6 +168,15 @@
     const rek = String(S.rekening || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
     const rekening = () => { if (!rek.length) return; L.push(''); if (rek.length === 1) L.push('Nomor Rekening: ' + rek[0]); else { L.push('Nomor Rekening:'); rek.forEach(r => L.push('- ' + r)); } };
     const ty = 'Terima kasih 🙏🏻';
+    if (kind === 'terima') {
+      return String(S.waTerimaKasih || '')
+        .replace(/\{usaha\}/g, S.namaUsaha || '')
+        .replace(/\{pesanan\}/g, title)
+        .replace(/\{pcs\}/g, c.qty)
+        .replace(/\{iglink\}/g, S.instagramLink || '')
+        .replace(/\{ig\}/g, S.instagram || '')
+        .replace(/\{total\}/g, R(c.total));
+    }
     if (kind === 'daftar') {
       const kat = o.kategori && o.kategori !== 'Lainnya' && title.indexOf(o.kategori.toUpperCase()) < 0 ? o.kategori.toUpperCase() + ' ' : '';
       L.push('*DAFTAR NAMA ' + kat + title + '*');
